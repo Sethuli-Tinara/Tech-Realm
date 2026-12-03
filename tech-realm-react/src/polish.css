@@ -1,0 +1,177 @@
+/* Professional finish: one motion language, glass navigation, scroll reveals,
+   and consistent hover / focus behaviour. Loaded last so it refines earlier layers. */
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 0.22s;
+  --dur-base: 0.45s;
+  --dur-slow: 0.9s;
+}
+html {
+  scroll-behavior: auto; /* scrolling is eased in JS; native smoothing would fight it */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+::selection {
+  background: var(--lavender);
+  color: var(--ink);
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p,
+.lead {
+  text-wrap: pretty;
+}
+
+/* The skip link was unstyled and always visible; reveal it only on keyboard focus. */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 30;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.875rem;
+  translate: 0 -200%;
+  transition: translate var(--dur-base) var(--ease-out);
+}
+.skip-link:focus-visible {
+  translate: 0 0;
+  outline-offset: 3px;
+}
+
+/* Navigation: glass, auto-hide, reading-progress hairline. */
+.nav,
+.nav.scrolled {
+  transition:
+    translate var(--dur-slow) var(--ease-out),
+    background-color var(--dur-base) var(--ease-out),
+    height var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out),
+    backdrop-filter var(--dur-base) var(--ease-out);
+}
+.nav.scrolled {
+  background: color-mix(in srgb, var(--paper) 78%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  backdrop-filter: saturate(180%) blur(18px);
+  box-shadow:
+    0 1px 0 var(--line),
+    0 12px 32px -18px rgb(26 14 52 / 0.25);
+}
+.nav.is-hidden {
+  translate: 0 -105%;
+}
+.nav nav a {
+  position: relative;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.nav nav a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -6px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.nav nav a:hover::after,
+.nav nav a[aria-current="location"]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.scroll-progress {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--purple), var(--lavender));
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+  opacity: 0;
+  transition: opacity var(--dur-base);
+  pointer-events: none;
+}
+.nav.scrolled .scroll-progress {
+  opacity: 1;
+}
+
+/* Buttons and cards: soft lift with a layered shadow, never a jump. */
+.button {
+  transition:
+    background-color var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+}
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -14px rgb(53 36 70 / 0.55);
+}
+.button:active {
+  transform: translateY(0) scale(0.985);
+  transition-duration: var(--dur-fast);
+}
+.text-link,
+.privacy-link {
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    opacity var(--dur-fast);
+}
+.experience-option,
+.partner-logo,
+.direction-card {
+  transition:
+    border-color var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out),
+    translate var(--dur-base) var(--ease-out),
+    background-color var(--dur-base) var(--ease-out),
+    opacity var(--dur-slow) var(--ease-out),
+    filter var(--dur-slow) var(--ease-out);
+}
+.experience-option:hover,
+.partner-logo:hover,
+.direction-card:hover {
+  box-shadow: 0 22px 44px -26px rgb(53 36 70 / 0.45);
+}
+:focus-visible {
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+/* Scroll reveals (tagged by motion/reveal.js). */
+[data-reveal] {
+  opacity: 0;
+  translate: 0 28px;
+  filter: blur(6px);
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    translate 1.1s var(--ease-out),
+    filter var(--dur-slow) var(--ease-out);
+  transition-delay: calc(var(--reveal-i, 0) * 90ms);
+  will-change: opacity, translate;
+}
+[data-reveal].is-revealed {
+  opacity: 1;
+  translate: 0 0;
+  filter: none;
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    translate: none;
+    filter: none;
+    transition: none;
+  }
+  .nav.is-hidden {
+    translate: none;
+  }
+}

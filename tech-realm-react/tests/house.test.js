@@ -1,0 +1,4 @@
+import {it,expect} from 'vitest';
+import {Box3} from 'three';
+import {createHouseModel} from '../src/motion/house.js';
+it('builds a complete finite house and disassembles on reverse scroll',()=>{const model=createHouseModel();try{model.setProgress(.1);expect(model.phases.find(p=>p.name==='Foundation').group.visible).toBe(true);expect(model.phases.find(p=>p.name==='Roof').group.visible).toBe(false);model.setProgress(.5);expect(model.phases.find(p=>p.name==='Structure').group.scale.y).toBe(1);expect(model.phases.find(p=>p.name==='Walls').group.visible).toBe(true);model.setProgress(1);model.root.updateMatrixWorld(true);expect(model.phases.every(p=>p.group.visible)).toBe(true);const bounds=new Box3().setFromObject(model.root);expect(Number.isFinite(bounds.max.y)).toBe(true);expect(bounds.max.y).toBeGreaterThan(4);model.setProgress(.1);expect(model.phases.find(p=>p.name==='Roof').group.visible).toBe(false);}finally{model.dispose();}});

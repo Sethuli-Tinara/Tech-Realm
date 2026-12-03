@@ -1,0 +1,456 @@
+/* A dedicated stage keeps the entire model inside the opening viewport. */
+.realm-hero,
+.realm-hero.hero-cinematic {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  grid-template-rows: minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  height: 100svh;
+  min-height: 600px;
+  padding: 112px 5vw 70px;
+  overflow: hidden;
+}
+.realm-hero .hero-content {
+  position: relative;
+  grid-column: 1;
+  grid-row: 1;
+  left: auto;
+  right: auto;
+  top: auto;
+  width: 100%;
+  max-width: 650px;
+  margin: 0;
+  transform: none;
+  text-align: left;
+  align-self: center;
+}
+.realm-hero h1 {
+  font-size: clamp(3rem, 4.7vw, 5.5rem);
+  line-height: 1.09;
+  letter-spacing: -0.065em;
+}
+.realm-hero .eyebrow {
+  font-size: 0.6rem;
+  margin-bottom: 20px;
+}
+.realm-hero .hero-sub {
+  font-size: 1.12rem;
+  line-height: 1.5;
+  margin: 23px 0 14px;
+  max-width: 33ch;
+}
+.realm-hero .hero-description {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  max-width: 40ch;
+  margin: 0;
+}
+.realm-hero .hero-actions {
+  justify-content: flex-start;
+  gap: 23px;
+  margin-top: 26px;
+}
+.realm-hero .pathway-art {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  top: auto;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  opacity: 1;
+  align-self: stretch;
+  transform-origin: 50% 50%;
+}
+.realm-hero .hero-orbit {
+  top: 15%;
+  left: 45%;
+  right: auto;
+  width: 60%;
+  height: 80%;
+  opacity: 0.4;
+}
+.realm-hero .token-a {
+  left: 52%;
+  right: auto;
+  top: 17%;
+  display: block;
+}
+.realm-hero .token-b {
+  right: 2%;
+  left: auto;
+  top: 31%;
+  display: block;
+}
+.realm-hero .token-c {
+  left: 48%;
+  right: auto;
+  top: 52%;
+  display: block;
+}
+.realm-hero .token-d {
+  right: 2%;
+  left: auto;
+  top: 70%;
+  display: block;
+}
+.realm-hero .token-e {
+  left: 55%;
+  right: auto;
+  top: 86%;
+  display: block;
+}
+.realm-hero .career-token {
+  font-size: 0.65rem;
+}
+.realm-hero .token-float {
+  min-height: 47px;
+  padding: 7px 11px 7px 7px;
+}
+.realm-hero .token-float > span {
+  width: 27px;
+  height: 27px;
+}
+.realm-hero .scene-controls {
+  bottom: 18px;
+  right: 5vw;
+}
+.realm-hero .hero-scroll-note {
+  left: calc(5vw + 90px);
+}
+@media (min-width: 801px) and (max-height: 760px) {
+  .realm-hero,
+  .realm-hero.hero-cinematic {
+    padding-top: 100px;
+    padding-bottom: 60px;
+  }
+  .realm-hero h1 {
+    font-size: clamp(2.7rem, 4.4vw, 4.4rem);
+  }
+  .realm-hero .eyebrow {
+    margin-bottom: 15px;
+  }
+  .realm-hero .hero-sub {
+    font-size: 1rem;
+    margin-top: 18px;
+  }
+  .realm-hero .hero-description {
+    font-size: 0.875rem;
+  }
+  .realm-hero .hero-actions {
+    margin-top: 20px;
+  }
+  .realm-hero .career-token {
+    font-size: 0.57rem;
+  }
+  .realm-hero .token-float {
+    min-height: 42px;
+  }
+}
+@media (max-width: 1000px) and (min-width: 801px) {
+  .realm-hero,
+  .realm-hero.hero-cinematic {
+    gap: 12px;
+    padding-inline: 4vw;
+    grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  }
+  .realm-hero h1 {
+    font-size: clamp(2.7rem, 4.8vw, 3.6rem);
+  }
+  .realm-hero .hero-sub {
+    font-size: 1rem;
+  }
+  .realm-hero .hero-description {
+    font-size: 0.875rem;
+  }
+  .realm-hero .hero-actions {
+    gap: 16px;
+  }
+  .realm-hero .hero-actions .button {
+    padding-inline: 20px;
+  }
+  .realm-hero .token-c {
+    left: 49%;
+  }
+  .realm-hero .token-float {
+    gap: 5px;
+    padding-inline: 6px;
+  }
+  .realm-hero .token-float > span {
+    width: 23px;
+    height: 23px;
+  }
+  .realm-hero .career-token {
+    font-size: 0.54rem;
+  }
+}
+@media (max-width: 800px) {
+  .realm-hero,
+  .realm-hero.hero-cinematic {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 10px;
+    height: 100svh;
+    min-height: 600px;
+    padding: 102px 22px 38px;
+  }
+  .realm-hero .hero-content {
+    grid-column: 1;
+    grid-row: 1;
+    left: auto;
+    right: auto;
+    top: auto;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    text-align: center;
+  }
+  .realm-hero h1 {
+    font-size: clamp(2.3rem, 9.5vw, 4.1rem);
+    line-height: 1.1;
+    letter-spacing: -0.065em;
+  }
+  .realm-hero .eyebrow {
+    font-size: 0.5rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 15px;
+  }
+  .realm-hero .hero-sub {
+    font-size: 0.96rem;
+    max-width: 31ch;
+    margin: 16px auto 10px;
+    line-height: 1.45;
+  }
+  .realm-hero .hero-description {
+    font-size: 0.8rem;
+    max-width: 38ch;
+    margin: auto;
+    line-height: 1.55;
+  }
+  .realm-hero .hero-actions {
+    justify-content: center;
+    margin-top: 18px;
+    gap: 19px;
+  }
+  .realm-hero .hero-actions .button {
+    font-size: 0.73rem;
+    padding: 10px 20px;
+    min-height: 44px;
+  }
+  .realm-hero .hero-actions .text-link {
+    font-size: 0.73rem;
+  }
+  .realm-hero .pathway-art {
+    grid-column: 1;
+    grid-row: 2;
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    opacity: 1;
+  }
+  .realm-hero .hero-orbit {
+    top: 49%;
+    left: -10%;
+    width: 120%;
+    height: 48%;
+  }
+  .realm-hero .career-cloud {
+    display: block;
+    inset: 0;
+    pointer-events: none;
+  }
+  .realm-hero .career-token {
+    font-size: 0.51rem;
+    max-width: 49%;
+  }
+  .realm-hero .token-float {
+    min-height: 36px;
+    padding: 5px 6px;
+    gap: 5px;
+  }
+  .realm-hero .token-float > span {
+    width: 21px;
+    height: 21px;
+    font-size: 0.46rem;
+  }
+  .realm-hero .career-token i {
+    display: none;
+  }
+  .realm-hero .token-a {
+    left: 3%;
+    top: 55%;
+  }
+  .realm-hero .token-b {
+    right: 3%;
+    top: 63%;
+  }
+  .realm-hero .token-c {
+    left: 3%;
+    top: 72%;
+  }
+  .realm-hero .token-d {
+    right: 3%;
+    top: 80%;
+  }
+  .realm-hero .token-e {
+    left: 6%;
+    top: 89%;
+  }
+  .realm-hero .scene-controls {
+    right: 18px;
+    bottom: 14px;
+  }
+  .realm-hero .hero-scroll-note {
+    display: none;
+  }
+}
+@media (max-width: 800px) and (max-height: 740px) {
+  .realm-hero,
+  .realm-hero.hero-cinematic {
+    padding-top: 87px;
+    padding-bottom: 34px;
+    gap: 4px;
+  }
+  .realm-hero h1 {
+    font-size: clamp(2.05rem, 8.7vw, 3.2rem);
+  }
+  .realm-hero .eyebrow {
+    margin-bottom: 10px;
+  }
+  .realm-hero .hero-sub {
+    font-size: 0.85rem;
+    margin: 10px auto 8px;
+  }
+  .realm-hero .hero-description {
+    font-size: 0.73rem;
+    line-height: 1.45;
+  }
+  .realm-hero .hero-actions {
+    margin-top: 12px;
+  }
+  .realm-hero .token-a {
+    top: 57%;
+  }
+  .realm-hero .token-b {
+    top: 65%;
+  }
+}
+@media (max-height: 599px) {
+  .realm-hero {
+    height: auto;
+    min-height: 1400px;
+    display: block;
+    padding-top: 100px;
+  }
+  .realm-hero .hero-content {
+    max-width: 680px;
+    margin: auto;
+  }
+  .realm-hero .pathway-art {
+    height: 470px;
+    margin-top: 20px;
+  }
+  .realm-hero .career-cloud {
+    display: none;
+  }
+  .realm-hero .product-phone-wrap {
+    top: 780px;
+  }
+  .realm-hero .handoff-portal {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .realm-hero {
+    height: auto;
+    min-height: 1500px;
+    display: block;
+    padding-top: 120px;
+  }
+  .realm-hero .hero-content {
+    max-width: 780px;
+    margin: auto;
+    text-align: center;
+  }
+  .realm-hero .hero-actions {
+    justify-content: center;
+  }
+  .realm-hero .pathway-art {
+    height: 400px;
+    max-width: 850px;
+    margin: 25px auto 0;
+  }
+  .realm-hero .career-cloud {
+    display: none;
+  }
+  .realm-hero .product-phone-wrap {
+    top: 850px;
+  }
+  .realm-hero .handoff-portal {
+    display: none;
+  }
+}
+/* Reserve a centered, opaque reading frame below the fixed navigation. */
+.realm-hero.hero-cinematic .product-phone-wrap {
+  position: absolute;
+  left: 50%;
+  top: calc(74px + (100svh - 74px) / 2);
+  width: min(320px, calc(100vw - 48px));
+  z-index: 6;
+  transform-origin: 50% 50%;
+  perspective: 1600px;
+}
+.realm-hero .product-phone {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: #302837;
+  outline-color: var(--line);
+  backface-visibility: visible;
+}
+.realm-hero .phone-caption {
+  font-size: 0.55rem;
+  line-height: 1.6;
+  margin: 15px -12px 0;
+  text-align: center;
+}
+.realm-hero .phone-brand {
+  font-size: 14px;
+  gap: 5px;
+}
+.realm-hero .phone-preview {
+  color: var(--muted);
+}
+@media (max-width: 800px) {
+  .realm-hero.hero-cinematic .product-phone-wrap {
+    width: min(300px, calc(100vw - 48px));
+  }
+  .realm-hero .product-phone {
+    padding: 34px 18px 27px;
+    min-height: 530px;
+  }
+  .realm-hero .phone-question {
+    font-size: 1.9rem;
+  }
+  .realm-hero .phone-intro {
+    font-size: 0.74rem;
+  }
+  .realm-hero .interest-preview p {
+    font-size: 0.73rem;
+  }
+  .realm-hero .interest-preview > div {
+    font-size: 0.65rem;
+  }
+  .realm-hero .phone-cta {
+    font-size: 0.75rem;
+  }
+}

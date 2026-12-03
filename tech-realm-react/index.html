@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f3f9" />
+    <title>Tech Realm | Find your path in tech</title>
+    <meta
+      name="description"
+      content="Explore technology careers with Sir Aldric, your AI career guide, and build problem-solving skills through practical PDL challenges."
+    />
+    <meta property="og:title" content="Tech Realm | Find your path in tech" />
+    <meta
+      property="og:description"
+      content="From curiosity to clarity. Discover technology careers and build the skills to take your next step."
+    />
+    <meta property="og:type" content="website" />
+    <script>
+      try {
+        const t = localStorage.getItem("techrealm-theme");
+        document.documentElement.dataset.theme = ["light", "dark"].includes(t)
+          ? t
+          : matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+      } catch {}
+    </script>
+    <link rel="icon" href="/assets/brand/tech-realm-mark.png" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

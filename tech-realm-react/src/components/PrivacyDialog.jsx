@@ -24,26 +24,33 @@ export default function PrivacyDialog({ dialogRef }) {
       >
         Close
       </button>
-      <p className="eyebrow">DESIGN PREVIEW</p>
+      <p className="eyebrow">TECH REALM</p>
       <h2 id="privacy-title">Your privacy</h2>
       <p>
-        This preview does not submit or store contact messages or waitlist
-        registrations. Product conversations and career examples are
-        illustrative and do not send data to an AI service.
+        When you join the waitlist, Tech Realm stores your name, email address,
+        signup time and consent to receive a launch invitation. Registrations
+        are stored in our Neon PostgreSQL database through our Vercel-hosted
+        submission service. Only the team’s authorized administrators can access
+        the list. Product conversations and career examples are illustrative and
+        do not send data to an AI service.
       </p>
       <p>
         “Prepare email” opens your email app with the details you enter. Your
         email provider processes a message only if you choose to send it. The
-        early-access email request is not a confirmed registration.
+        contact form uses this email-draft flow; the waitlist saves directly.
       </p>
       <p>
         Your theme preference is saved in this browser’s local storage. You can
         change it at any time using the Light / Dark switch.
       </p>
       <p>
-        An approved privacy notice and secure submission service are required
-        before direct registration can open. Hosting providers may process
-        technical access logs under their own policies.
+        We use your waitlist details to send your launch invitation, not for
+        unrelated marketing. You can request removal or opt out at
+        inquiries@techrealm.lk. We keep the details until invitations have been
+        sent, or until you request deletion. To limit spam, we temporarily keep
+        a hashed network identifier; raw IP addresses are not stored in our
+        waitlist database. Hosting providers may process technical access logs
+        under their own policies.
       </p>
       <a href="mailto:inquiries@techrealm.lk">Contact the team about privacy</a>
     </dialog>

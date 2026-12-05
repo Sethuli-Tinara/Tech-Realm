@@ -1,20 +1,53 @@
-import { useState } from "react";
-import { emailDraft } from "../data/content.js";
+import { useRef, useState } from "react";
 export default function Waitlist({ onPrivacy }) {
-  const [status, setStatus] = useState(
-    "Registration isn’t connected yet. Prepare an email request to the team; this does not add you to a waitlist.",
-  );
-  function submit(event) {
+  const [status, setStatus] = useState("");
+  const [pending, setPending] = useState(false);
+  const submitting = useRef(false);
+  async function submit(event) {
     event.preventDefault();
-    if (!event.currentTarget.reportValidity()) return;
-    const email = new FormData(event.currentTarget).get("email");
-    window.location.href = emailDraft(
-      "Tech Realm early-access request",
-      `Hello Tech Realm,\n\nI’m interested in early access. Please let me know how to register.\n\nMy email: ${email}`,
-    );
-    setStatus(
-      "Email draft requested. Send it from your email app to contact the team. You have not been added to a waitlist.",
-    );
+    const form = event.currentTarget;
+    if (submitting.current || !form.reportValidity()) return;
+    const data = new FormData(form);
+    submitting.current = true;
+    setPending(true);
+    setStatus("Saving your place…");
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 20000);
+    try {
+      const response = await fetch("/api/waitlist", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: data.get("name"),
+          email: data.get("email"),
+          consent: data.get("consent") === "on",
+          website: data.get("website"),
+        }),
+        signal: controller.signal,
+      });
+      const result = await response.json().catch(() => null);
+      if (!response.ok || result?.ok !== true)
+        throw new Error(
+          result?.error || "We could not save your signup. Please try again.",
+        );
+      form.reset();
+      setStatus(
+        "You’re on the list! We’ll email you when Tech Realm launches.",
+      );
+    } catch (error) {
+      setStatus(
+        error.name === "AbortError"
+          ? "The request took too long. Please try again; repeat signups won’t create duplicates."
+          : error instanceof TypeError
+            ? "We couldn’t connect. Check your internet connection and try again."
+            : error.message ||
+              "We could not save your signup. Please try again.",
+      );
+    } finally {
+      clearTimeout(timeout);
+      submitting.current = false;
+      setPending(false);
+    }
   }
 
   return (
@@ -40,7 +73,19 @@ export default function Waitlist({ onPrivacy }) {
             Be there at the start.
           </h2>
           <p>Be among the first to try Tech Realm.</p>
-          <form id="waitlist-form" onSubmit={submit}>
+          <form id="waitlist-form" onSubmit={submit} aria-busy={pending}>
+            <label htmlFor="waitlist-name">Full name</label>
+            <div className="waitlist-input waitlist-name-input">
+              <input
+                id="waitlist-name"
+                name="name"
+                autoComplete="name"
+                placeholder="Your name"
+                required
+                maxLength="100"
+                disabled={pending}
+              />
+            </div>
             <label htmlFor="waitlist-email">Email address</label>
             <div className="waitlist-input">
               <input
@@ -51,10 +96,36 @@ export default function Waitlist({ onPrivacy }) {
                 placeholder="you@example.com"
                 required
                 maxLength="254"
+                disabled={pending}
               />
-              <button className="button primary" type="submit">
-                Request early access by email
+              <button
+                className="button primary"
+                type="submit"
+                disabled={pending}
+              >
+                {pending ? "Joining…" : "Join the Waitlist"}
               </button>
+            </div>
+            <label className="waitlist-consent">
+              <input
+                type="checkbox"
+                name="consent"
+                required
+                disabled={pending}
+              />
+              <span>
+                Email me when Tech Realm launches. I can opt out by contacting
+                inquiries@techrealm.lk.
+              </span>
+            </label>
+            <div className="waitlist-honeypot" aria-hidden="true">
+              <label htmlFor="waitlist-website">Leave this field empty</label>
+              <input
+                id="waitlist-website"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+              />
             </div>
             <p className="form-status" id="waitlist-status" role="status">
               {status}

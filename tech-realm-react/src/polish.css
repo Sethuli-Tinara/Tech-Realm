@@ -175,3 +175,32 @@ p,
     translate: none;
   }
 }
+.waitlist-name-input {
+  margin-bottom: 18px;
+}
+.waitlist .waitlist-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 18px;
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+.waitlist .waitlist-consent input {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin-top: 4px;
+  accent-color: var(--accent);
+}
+.waitlist .waitlist-honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.waitlist button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}

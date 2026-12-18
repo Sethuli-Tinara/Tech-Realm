@@ -3,8 +3,39 @@ import { WebGLRenderer, Scene, PerspectiveCamera, BufferGeometry, Float32BufferA
 
 // Reproject a single baked lighting pass onto the plaza, wings and gate.
 // Coordinates are measured from the top left of the 1586 x 992 photograph.
-export function gateway(host, image) {
-  const renderer = new WebGLRenderer({ powerPreference: "low-power", antialias: false });
+import { passage } from "./passage.js";
+
+export function gateway(host,image,lightweight){
+  const gallery=passage(host,image);
+  let plaza;
+  if(!lightweight&&window.WebGL2RenderingContext){
+    try{plaza=createPlaza(host,image)}catch{ /* use the projected opening */ }
+  }
+  const smooth=t=>t*t*(3-2*t);
+  const mix=(a,b,t)=>a+(b-a)*t;
+  function draw({x,y,progress:t,view,intro}){
+    const w=host.clientWidth,h=host.clientHeight;
+    if(!w||!h)return;
+    const center=smooth(Math.min(1,t/.42));
+    const mobile=w<=900||h<670,portrait=mobile&&w<=h;
+    const height=portrait?(w<=600?.83:.94):mobile?(w<=600?.54:.61):1;
+    const width=portrait?w*(w<=600?1.46:1.28):Math.max(w,h*(mobile?(w<=600?.71:.86):1.25));
+    const zoom=1.023+intro*.052;
+    const pose={
+      width:w,height:h,cx:w/2,cy:h*mix(1-.24*height,.5,center),
+      fx:zoom*mix(width,h*.91,center),fy:zoom*h*mix(height,.97,center),
+      x:(x*.064+Math.sin(view*Math.PI/2)*.28)*(1-center)+.064*Math.sin(t*9)*Math.sin(t*Math.PI)+x*.035*center,
+      y:y*.047-.14*Math.sin(Math.PI*Math.min(1,t/.52))+.045*Math.sin(t*11),
+      z:20.8*t+1.22*Math.sin(2*Math.PI*t)+view*.68*(1-center)
+    };
+    gallery.draw(pose,!plaza);
+    plaza?.draw(pose);
+  }
+  return {draw,dispose(){gallery.dispose();plaza?.dispose()}};
+}
+
+function createPlaza(host, image) {
+  const renderer = new WebGLRenderer({ powerPreference: "low-power", antialias: false, alpha:true });
   const camera = new PerspectiveCamera(53.130102, 1, .05, 40);
   const scene = new Scene();
   const texture = new Texture(image);
@@ -16,7 +47,7 @@ export function gateway(host, image) {
     const c=point(right,bottom,far), d=point(left,bottom,vertical?far:near);
     positions.push(...a,...b,...c,...a,...c,...d);
   }
-  panel(-.3,-.5,1.3,1.5,26);
+
   // Share the full height of each wing edge with the central facade.
   // This keeps the bridges continuous as the camera moves off-axis.
   panel(-.3,-.5,.405,.854,5.5,10);
@@ -48,29 +79,24 @@ export function gateway(host, image) {
       uniform sampler2D plate;
       void main(){
         vec2 uv=locationOnSet.xy/(-locationOnSet.z)+vec2(.5,.24);
-        if(locationOnSet.z < -24.){
-          uv=vec2(.5,.24)+(uv-vec2(.5,.24))*.18;
-        }
         gl_FragColor=texture2D(plate,uv);
       }`
   });
   scene.add(new Mesh(geometry,material));
   let width=0,height=0;
-  function draw({x,y,progress,view,intro}){
-    const w=host.clientWidth,h=host.clientHeight;
-    if (!w || !h) return;
+  function draw({width:w,height:h,x,y,z,fx,fy,cy}){
+    renderer.domElement.style.visibility=z>=9.98?"hidden":"visible";
+    if(z>=9.98)return;
     if(w!==width || h!==height){
       width=w; height=h;
       renderer.setPixelRatio(Math.min(devicePixelRatio,1.5,Math.sqrt(2300000/(w*h))));
       renderer.setSize(w,h,false);
     }
-    const t=progress, shift=Math.sin(view*Math.PI/2);
-    camera.zoom=1.023+intro*.052;
     camera.updateProjectionMatrix();
-    camera.projectionMatrix.elements[0]*=Math.max(1,1.25*h/w);
-    camera.projectionMatrix.elements[9]=.52*(1-Math.min(1,t*1.65));
-    camera.position.set((x*.035+shift*.22)*(1-t), y*.047*(1-t),
-      -10.5*t*t-(1-t)*view*.62);
+    camera.projectionMatrix.elements[0]=2*fx/w;
+    camera.projectionMatrix.elements[5]=2*fy/h;
+    camera.projectionMatrix.elements[9]=2*cy/h-1;
+    camera.position.set(x,y,-z);
     renderer.render(scene,camera);
   }
   host.append(renderer.domElement);

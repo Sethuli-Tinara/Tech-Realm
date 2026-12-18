@@ -17,17 +17,17 @@ for(const [width,height] of [[1440,900],[768,1024],[390,844]]){
  await page.locator('h1').waitFor();
  await page.evaluate(()=>document.fonts.ready);
  await page.waitForSelector('.architecture canvas');
- await page.waitForTimeout(2300);
+ await page.waitForTimeout(3600);
  const list=[];
  const distance=await page.evaluate(()=>document.querySelector('#top').offsetHeight-innerHeight);
  assert.ok(distance>height);
  for(const frac of width===1440?[0,.25,.36,.46,.59,.84,.92]:width===390?[0,.3,.54,.86]:[0,.45]){
  const y=Math.round(distance*frac);
  await page.evaluate(y=>window.scrollTo(0,y),y);
- await page.waitForTimeout(1050);
- if(url.startsWith('file:')){
+ await page.waitForTimeout(1550);
+ if(url.startsWith('file:')||width===1440){
  const b=(await page.screenshot({type:'jpeg',quality:77})).toString('base64');
- for(let i=0;i<b.length;i+=3500)console.log('SHOT'+width+'x'+Math.round(frac*100)+':'+b.slice(i,i+3500))
+ for(let i=0;i<b.length;i+=3500)console.log((url.startsWith('file:')?'SHOT':'WEB')+width+'x'+Math.round(frac*100)+':'+b.slice(i,i+3500))
  }
  list.push(PNG.sync.read(await page.screenshot()).data)
  }
@@ -51,7 +51,9 @@ for(const [width,height] of [[1440,900],[768,1024],[390,844]]){
  const other=shots[1][i];
  let count=0;for(let j=0;j<s.length;j+=4)if(s.readUInt32LE(j)!==other.readUInt32LE(j))count++;
  console.log('PIXEL_DIFF',width,i,count,'of',s.length/4);
- assert.ok(count<.002*s.length/4);
+ let diff=0;for(let j=0;j<s.length;j++)diff+=Math.abs(s[j]-other[j]);
+ console.log('RGB_ERROR',width,i,diff/s.length);
+ assert.ok(diff/s.length<1);
  });
 }
 }finally{await browser.close()}

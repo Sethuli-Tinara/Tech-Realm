@@ -36,7 +36,7 @@ export function useExperienceMotion(rootRef,onReady,onHouseStage){
         state.intro=clamp((start+1400-now)/1400)**3;
         if(scene){
           scene.draw(state);
-          host.style.opacity=String(1-clamp((state.progress-.935)/.065));
+          host.style.opacity=String(1-clamp(-r.top/innerHeight-(r.height-hero.querySelector(".viewport").offsetHeight)/innerHeight)*.74);
           hero.style.setProperty("--copy",String(1-clamp(p*5.8)));
           hero.querySelector(".headline").style.pointerEvents=p>.17?"none":"";
           if(moving||state.intro) schedule();

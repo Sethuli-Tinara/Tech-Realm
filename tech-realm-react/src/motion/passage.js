@@ -30,6 +30,7 @@ export function passage(host,image){
     light.addColorStop(0,"#fffdfa");light.addColorStop(.5,"#fff4ff77");light.addColorStop(1,"#fffaff00");
     fill(light);
     // Beyond the passage, silver fins step down towards the horizon.
+    const fins=[];
     for(let i=29;i>=0;i--){
       const d=19+i*1.05;
       if(d<z+.12)continue;
@@ -38,12 +39,26 @@ export function passage(host,image){
         const a=s*(1.48+.41*Math.cos(i*1.27+s*.3)),b=a+s*(.3+.12*Math.sin(i));
         const top=.25+3.7*(.52+.48*Math.cos(i*.73+s*.27))+.34*(i%3);
         const A=project(a,top,d), B=project(b,top,d), D=project(a,top,d+.89);
+        fins.push([a,b,d,top,c.globalAlpha]);
         poly(gradient(...A,...B,"#fbfaff","#c5bfda","#a094b7"),A,B,project(b,-4,d),project(a,-4,d));
         poly(gradient(...A,...D,"#625778","#b4abca"),A,D,project(a,-4,d+.89),project(a,-4,d));
       }
     }
     c.globalAlpha=1;
     fill(gradient(0,cy,0,h,"#fffaff","#d3c9e6","#9185a8"),0,cy+fy*.9/(48-z));
+    for(const [a,b,d,top,opacity] of fins){
+      const A=project(a,floor,d),B=project(b,floor,d),D=project(a,floor,d+.89);
+      const m=project(a,2*floor-top,d);
+      c.globalAlpha=opacity;
+      const base=gradient(A[0],0,B[0],0,"#fbfaff","#c5bfda","#a094b7");
+      poly(base,A,B,project(b,.1,d),project(a,.1,d));
+      poly(gradient(A[0],0,D[0],0,"#625778","#b4abca"),A,D,project(a,.1,d+.89),project(a,.1,d));
+      c.globalAlpha=opacity*.56;
+      poly(gradient(A[0],A[1],m[0],m[1],"#726284","#c3b9daa0","#9f90b000"),A,B,project(b,2*floor-top,d),m);
+      poly(gradient(A[0],A[1],m[0],m[1],"#65517b","#c0b5d500"),A,D,project(a,2*floor-top,d+.89),m);
+    }
+    c.globalAlpha=1;
+    fill(gradient(0,cy-h*.13,0,cy+h*.23,"#fdf7ff00","#fffcff61","#fffcff00"));
     // Reflective causeway with fine expansion joints and inset strips.
     const ground=(a,b,near,far,color)=>poly(color,project(a,floor,near),project(b,floor,near),project(b,floor,far),project(a,floor,far));
     const near=Math.max(10,z+.03);
@@ -61,7 +76,7 @@ export function passage(host,image){
       const front=Math.max(z+.025,d);
       const a=.524+.038*i, b=.88+.044*i, thickness=.16;
       const l=project(-a,b,front),r=project(a,b,front),u=project(-a,b,back),v=project(a,b,back);
-      c.globalAlpha=Math.min(1,1.35*Math.exp(-.19*(front-z)));
+      c.globalAlpha=Math.min(1,1.75*Math.exp(-.19*(front-z)));
       poly(gradient(0,l[1],0,u[1],"#534567","#9682b0","#e9d9ff"),l,r,v,u);
       for(const s of [-1,1]){
         const A=project(a*s,b,front), B=project(a*s,b,back);

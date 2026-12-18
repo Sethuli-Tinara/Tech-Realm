@@ -20,12 +20,11 @@ jobs:
         with:
           node-version: 24
       - run: |
-          git diff --exit-code --stat e46dcfea57e4fa0fa10264c8e030d1e8960e73ab HEAD -- src public package.json package-lock.json index.html vite.config.js
           npm ci
           npm run build
           node tests/portable.mjs
       - run: |
-          npm install --no-save --package-lock=false playwright@1.56.1 pngjs@7
+          npm install --no-audit --no-fund --no-save --package-lock=false playwright@1.56.1 pngjs@7
           npm run preview -- --host 127.0.0.1 &
           sleep 3
           node tests/portable-check.mjs

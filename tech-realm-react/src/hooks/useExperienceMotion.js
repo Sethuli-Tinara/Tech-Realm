@@ -19,7 +19,7 @@ export function useExperienceMotion(rootRef,onReady,onHouseStage){
       frame=0;
       const r=hero.getBoundingClientRect(), j=journey.getBoundingClientRect();
       if(!scene && scrollY===0 && readyAtTop){readyAtTop=false;configure()}
-      const p=scene?clamp(-r.top/Math.max(1,r.height-innerHeight)):0;
+      const p=scene?clamp(-r.top/Math.max(1,r.height-hero.querySelector(".viewport").offsetHeight)):0;
       let moving=false;
       for(const key of ["x","y","view"]){
         const delta=target[key]-state[key];
@@ -28,13 +28,17 @@ export function useExperienceMotion(rootRef,onReady,onHouseStage){
         }else state[key]=target[key];
       }
       if(r.bottom>0&&r.top<innerHeight){
-        state.progress=p;
+        const step=Math.min(64,Math.max(1,now-(state.time||now-16)));
+        state.time=now;
+        state.progress+=(p-state.progress)*(1-Math.exp(-step/66));
+        if(Math.abs(p-state.progress)<.0002) state.progress=p;
+        else moving=true;
         state.intro=clamp((start+1400-now)/1400)**3;
         if(scene){
           scene.draw(state);
-          host.style.opacity=String(1-clamp((p-.82)/.18));
-          hero.style.setProperty("--copy",String(1-clamp(p*3.4)));
-          hero.querySelector(".headline").style.pointerEvents=p>.28?"none":"";
+          host.style.opacity=String(1-clamp((state.progress-.935)/.065));
+          hero.style.setProperty("--copy",String(1-clamp(p*5.8)));
+          hero.querySelector(".headline").style.pointerEvents=p>.17?"none":"";
           if(moving||state.intro) schedule();
         }else{
           image.style.transform="scale("+(1+target.view*.095)+")";
@@ -66,19 +70,20 @@ export function useExperienceMotion(rootRef,onReady,onHouseStage){
     function configure(){
       const ticket=++generation;
       clear(); readyAtTop=false; schedule(); onReady(true);
-      if(limited||still.matches||!wide.matches||!window.WebGL2RenderingContext)return;
+      if(still.matches||navigator.connection?.saveData)return;
       Promise.all([image.decode(),import("../motion/gateway.js")]).then(([,lib])=>{
         if(stopped||ticket!==generation)return;
-        scene=lib.gateway(host,image);
-        host.querySelector("canvas").addEventListener("webglcontextlost",()=>{
+        scene=lib.gateway(host,image,limited||!wide.matches);
+        host.querySelector("canvas:last-child")?.addEventListener("webglcontextlost",()=>{
           if(ticket!==generation||stopped)return;
           clear();schedule();
         },{once:true});
         start=performance.now();
-        if(scrollY < 100) hero.classList.add("cinematic");
+        if(scrollY < innerHeight*.5) hero.classList.add("cinematic");
         else { scene.dispose(); scene=null; readyAtTop=true; }
         schedule();
       }).catch(()=>{if(ticket===generation){clear();schedule()}});
+      if(limited||!wide.matches||!window.WebGL2RenderingContext)return;
       import("../motion/house.js").then(lib=>{
         if(!stopped&&ticket===generation){
           house=lib.createHouseScene(model,still);

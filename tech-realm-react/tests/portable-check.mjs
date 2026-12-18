@@ -7,7 +7,7 @@ try{
 for(const [width,height] of [[1440,900],[768,1024],[390,844]]){
  const shots=[];
  for(const url of ['http://127.0.0.1:4173/',pathToFileURL('Tech-Realm.html').href]){
- const page=await browser.newPage({viewport:{width,height}});
+ const page=await browser.newPage({deviceScaleFactor:width>700?.46:.72,viewport:{width,height}});
  const errors=[];
  page.on('pageerror',e=>errors.push(e.message));
  page.on('requestfailed',r=>errors.push(r.url().slice(0,70)));
@@ -16,17 +16,24 @@ for(const [width,height] of [[1440,900],[768,1024],[390,844]]){
  page.setDefaultTimeout(10000);
  await page.locator('h1').waitFor();
  await page.evaluate(()=>document.fonts.ready);
- if(width===1440)await page.waitForSelector('.architecture canvas');
+ await page.waitForSelector('.architecture canvas');
  await page.waitForTimeout(2300);
  const list=[];
- for(const y of width===1440?[0,350,615]:[0]){
+ const distance=await page.evaluate(()=>document.querySelector('#top').offsetHeight-innerHeight);
+ assert.ok(distance>height);
+ for(const frac of width===1440?[0,.25,.36,.46,.59,.84,.92]:width===390?[0,.3,.54,.86]:[0,.45]){
+ const y=Math.round(distance*frac);
  await page.evaluate(y=>window.scrollTo(0,y),y);
- await page.waitForTimeout(650);
+ await page.waitForTimeout(1050);
+ if(url.startsWith('file:')){
+ const b=(await page.screenshot({type:'jpeg',quality:77})).toString('base64');
+ for(let i=0;i<b.length;i+=3500)console.log('SHOT'+width+'x'+Math.round(frac*100)+':'+b.slice(i,i+3500))
+ }
  list.push(PNG.sync.read(await page.screenshot()).data)
  }
  shots.push(list);
  await page.evaluate(()=>window.scrollTo(0,0));
- await page.waitForTimeout(600);
+ await page.waitForTimeout(1000);
  await page.locator('.views button').nth(1).click();
  await page.locator('.secondary').click();
  await page.locator('.path-grid button').nth(2).click();

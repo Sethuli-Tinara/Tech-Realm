@@ -12,12 +12,13 @@ export function useExperienceMotion(rootRef,onReady,onHouseStage){
     const wide=matchMedia("(min-width: 901px) and (min-height: 670px)");
     const limited=navigator.connection?.saveData || navigator.deviceMemory<=4 ||
       navigator.hardwareConcurrency<=4;
-    let frame=0, scene, house, stopped=false, generation=0, last=-1, start=0;
+    let readyAtTop=false, frame=0, scene, house, stopped=false, generation=0, last=-1, start=0;
     const state={x:0,y:0,view:0,progress:0,intro:0}, target={x:0,y:0,view:0};
     const schedule=()=>{if(!frame&&!stopped) frame=requestAnimationFrame(paint)};
     function paint(now){
       frame=0;
       const r=hero.getBoundingClientRect(), j=journey.getBoundingClientRect();
+      if(!scene && scrollY===0 && readyAtTop){readyAtTop=false;configure()}
       const p=scene?clamp(-r.top/Math.max(1,r.height-innerHeight)):0;
       let moving=false;
       for(const key of ["x","y","view"]){
@@ -33,6 +34,7 @@ export function useExperienceMotion(rootRef,onReady,onHouseStage){
           scene.draw(state);
           host.style.opacity=String(1-clamp((p-.82)/.18));
           hero.style.setProperty("--copy",String(1-clamp(p*3.4)));
+          hero.querySelector(".headline").style.pointerEvents=p>.28?"none":"";
           if(moving||state.intro) schedule();
         }else{
           image.style.transform="scale("+(1+state.view*.095)+")";
@@ -58,12 +60,12 @@ export function useExperienceMotion(rootRef,onReady,onHouseStage){
     select.current=i=>{target.view=i;schedule()};
     function clear(){
       scene?.dispose();house?.dispose();scene=house=null;
-      host.style.opacity="";hero.style.removeProperty("--copy");
+      host.style.opacity="";hero.querySelector(".headline").style.pointerEvents="";hero.style.removeProperty("--copy");
       hero.classList.remove("cinematic");model.classList.remove("loaded");
     }
     function configure(){
       const ticket=++generation;
-      clear(); schedule(); onReady(true);
+      clear(); readyAtTop=false; schedule(); onReady(true);
       if(limited||still.matches||!wide.matches||!window.WebGL2RenderingContext)return;
       Promise.all([image.decode(),import("../motion/gateway.js")]).then(([,lib])=>{
         if(stopped||ticket!==generation)return;
@@ -73,8 +75,8 @@ export function useExperienceMotion(rootRef,onReady,onHouseStage){
           clear();schedule();
         },{once:true});
         start=performance.now();
-        if (scrollY < 100) hero.classList.add("cinematic");
-        else { scene.dispose(); scene=null; }
+        if(scrollY < 100) hero.classList.add("cinematic");
+        else { scene.dispose(); scene=null; readyAtTop=true; }
         schedule();
       }).catch(()=>{if(ticket===generation){clear();schedule()}});
       import("../motion/house.js").then(lib=>{

@@ -79,7 +79,7 @@ export default function Features() {
                 I’m still exploring
               </button>
             </div>
-            <div id="conversation" key={mode} aria-live="polite">
+            <div id="conversation" aria-live="polite">
               <p className="bubble user-message">{conversations[mode][0]}</p>
               <p className="bubble assistant-message">
                 {conversations[mode][1]}
@@ -123,7 +123,7 @@ export default function Features() {
                 Quality
               </button>
             </div>
-            <div id="career-details" key={career} aria-live="polite">
+            <div id="career-details" aria-live="polite">
               <span className="mini-label">SAMPLE ROADMAP</span>
               <h4>{selected.title}</h4>
               <p>{selected.why}</p>

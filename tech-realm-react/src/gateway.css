@@ -49,7 +49,7 @@ h2+p,h3+p,h4+p{margin-top:1.3rem}
 .architecture canvas{width:100%}
 .cinematic .architecture picture{visibility:hidden}
 .headline{position:absolute;top:32%;width:100%;text-align:center;transform:translateY(-50%);opacity:var(--copy);padding:0 4vw}
-.headline:focus-within{opacity:1;background:#eeeaffee}
+.headline:has(:focus-visible){opacity:1;background:#eeeaffee}
 h1{font-size:clamp(2.3rem,min(4.5vw,7.4svh),6.5rem);line-height:1.06;letter-spacing:-.071em}
 h1 span{display:block;color:#52339d}
 .headline p{margin:clamp(14px,2.3svh,30px) auto;max-width:49ch;font-size:clamp(1rem,1.18vw,1.35rem);line-height:1.5;color:#393448}
@@ -141,6 +141,8 @@ dt{font-weight:600;color:#56369c}
 .team-caption{flex:1;display:grid;grid-template-columns:1fr 1.2fr 1.1fr auto}
 .team-caption p{margin:0}
 .team-caption span{color:#ccc8d9}
+.team-card:focus-within .team-caption span,.team-card:hover .team-caption span{color:white}
+.team-socials a{padding-block:10px}
 .team-socials{font-size:.9rem}
 .contact-links{display:grid;gap:14px;margin-top:30px}
 .form-note,.form-status,.privacy-link,.waitlist-consent{font-size:.9rem}
@@ -190,7 +192,7 @@ dialog p{margin:18px 0}
   .viewport{height:max(100svh,760px);min-height:0;background:#e4dffc}
   .architecture{top:auto;height:61%;mask-image:linear-gradient(transparent,black 22%)}
   .architecture picture{width:100%;height:100%}
-  .architecture img{object-fit:cover;object-position:50% 84%}
+  .architecture img{object-fit:fill;object-position:50% 84%}
   .headline{top:82px;transform:none}
   h1{font-size:clamp(2rem,5.2vw,3.1rem)}
   .headline p{max-width:44ch;font-size:1rem}
@@ -199,15 +201,15 @@ dialog p{margin:18px 0}
   .journey-art{height:300px}
   .house-build-label{display:none}
   .feature-careers .demo{order:2}
-  .waitlist-art{display:none}
+  .waitlist-art{display:none;background-image:none}
   .experience-options{grid-template-columns:1fr}
   .path-grid{margin-top:25px}
   .path-result{min-height:240px}
   .demo{width:100%}
-  .views{bottom:68px}
+  .views{bottom:14px}
   .appearance-control{left:12px;bottom:12px}
   .footer-top,.footer-bottom{flex-wrap:wrap}
-  .contact-grid h2 br{display:none}
+  .contact-grid h2 br{display:block}
 }
 @media(max-width:600px){
   .nav{padding:0 4vw;gap:5px}
@@ -223,7 +225,7 @@ dialog p{margin:18px 0}
   .actions a,.views button{font-size:.875rem;padding:0 13px}
   .architecture{height:54%}
   .architecture img{object-position:50% 80%}
-  .views{bottom:62px}
+
   .team-card{align-items:flex-start;gap:17px}
   .team-caption{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
   .team-socials{margin-top:8px}
@@ -238,7 +240,9 @@ dialog p{margin:18px 0}
   .footer-top p{display:none}
 }
 @media(max-width:360px){
-  .nav-actions{display:none}
+  .nav-actions{margin-left:auto}
+  .nav .brand-logo>span:last-child{font-size:.92rem}
+  .nav-cta{font-size:.75rem;padding:0 8px}
   .views button,.actions a{padding-inline:9px;font-size:.81rem}
   .viewport{height:max(100svh,820px)}
 }
@@ -250,13 +254,11 @@ dialog p{margin:18px 0}
 .cinematic .architecture canvas{width:100%}
 #top:not(.cinematic) .architecture img{transition:transform .8s ease}
 @media(max-width:900px),(max-height:669px){
-  .architecture img{object-fit:fill}
   .architecture picture{width:max(100%,86svh)}
-  .views{bottom:14px}
-  .viewport{min-height:fit-content}
+  .viewport{min-height:760px}
 }
 @media(max-width:600px){
-  .architecture picture{width:max(100%,74svh)}
+  .architecture picture{width:max(100%,71svh)}
   .theme-toggle{width:42px;height:44px;padding:0}
   .theme-toggle span{display:none}
   .theme-toggle:before{margin:0}

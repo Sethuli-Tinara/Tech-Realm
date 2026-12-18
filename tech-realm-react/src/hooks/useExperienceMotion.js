@@ -37,9 +37,9 @@ export function useExperienceMotion(rootRef,onReady,onHouseStage){
           hero.querySelector(".headline").style.pointerEvents=p>.28?"none":"";
           if(moving||state.intro) schedule();
         }else{
-          image.style.transform="scale("+(1+state.view*.095)+")";
-          image.style.transformOrigin=state.view===1?"27% 76%":"50% 76%";
-          if(moving) schedule();
+          image.style.transform="scale("+(1+target.view*.095)+")";
+          image.style.transformOrigin=target.view===1?"27% 76%":"50% 76%";
+
         }
       }
       if(j.top<innerHeight && j.bottom>0){

@@ -1,6 +1,5 @@
 import { useCallback, useRef, useState } from "react";
 import Header from "./components/Header.jsx";
-import ThemeToggle from "./components/ThemeToggle.jsx";
 import Hero from "./components/Hero.jsx";
 import Journey from "./components/Journey.jsx";
 import { PathExplorer } from "./components/Hero.jsx";
@@ -50,7 +49,6 @@ export default function App() {
         Skip to content
       </a>
       <Header />
-      <ThemeToggle />
       <main id="main">
         <Hero
           view={view}

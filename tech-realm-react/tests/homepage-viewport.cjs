@@ -33,7 +33,7 @@ const assert=require('node:assert/strict');
  page.setDefaultTimeout(4000);
  if(width<1061){await page.locator('.menu').click();await page.keyboard.press('Escape');assert.equal(await page.locator('.menu').getAttribute('aria-expanded'),'false')}
  await page.locator('.views button').nth(1).click();
- if(width===1440){await page.evaluate(()=>window.scrollTo(0,350));await page.waitForTimeout(600);await capture("gate");await page.keyboard.press("Home");await page.waitForTimeout(500)}
+ if(width===1440){await page.evaluate(()=>window.scrollTo(0,350));await page.waitForTimeout(600);await capture("gate");await page.evaluate(()=>window.scrollTo(0,615));await page.waitForTimeout(500);await capture("close");await page.keyboard.press("Home");await page.waitForTimeout(500)}
  await page.locator('.secondary').click();
  await page.waitForURL('**/#how-it-works');
  await page.locator('.path-grid button').nth(2).click();
@@ -45,7 +45,7 @@ const assert=require('node:assert/strict');
  await page.locator('#experience-link').click();
  await page.locator('#test-logic').click();
  await page.getByText('Compare 5. Largest number: 8.',{exact:true}).waitFor();
- await page.locator('#theme-toggle').click();
+ await page.locator('#theme-toggle').click();await page.waitForTimeout(400);
  await page.locator('.privacy-link').click();
  await page.locator('dialog[open]').waitFor();
  await page.keyboard.press('Escape');

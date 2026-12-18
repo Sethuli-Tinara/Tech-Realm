@@ -1,205 +1,113 @@
 import { useCallback, useLayoutEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { mountScrollStory } from "../motion/scroll-story.js";
 import { navigateChapter } from "../transitions.js";
-import { mountSmoothScroll, setSmoothScroll } from "../motion/smooth-scroll.js";
-import { mountReveal } from "../motion/reveal.js";
-export function useExperienceMotion(rootRef, onReady, onHouseStage) {
-  const story = useRef(null),
-    heroScene = useRef(null);
-  useLayoutEffect(() => {
-    const root = rootRef.current,
-      reduce = matchMedia("(prefers-reduced-motion: reduce)");
-    let disposed = false,
-      modulePromise;
-    const scenes = [],
-      loaded = new WeakSet(),
-      removers = [];
-    const media = gsap.matchMedia();
-    const context = gsap.context(() => {
-      media.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.from(".hero .mask>span", {
-          yPercent: 110,
-          duration: 1.15,
-          stagger: 0.13,
-          ease: "power3.out",
-        });
-        gsap.from(".entrance", {
-          opacity: 0,
-          y: 14,
-          stagger: 0.09,
-          duration: 0.8,
-          delay: 0.3,
-          ease: "power3.out",
-        });
-        gsap.from(".direction-card", {
-          y: 55,
-          rotationX: 12,
-          opacity: 0,
-          stagger: 0.14,
-          duration: 1,
-          scrollTrigger: {
-            trigger: ".direction-deck",
-            start: "top 88%",
-            once: true,
-          },
-        });
-      });
-    }, root);
-    const controller = mountScrollStory(reduce, (value) => {
-      if (!disposed) onHouseStage(value);
-    });
-    story.current = controller;
-    const smooth = mountSmoothScroll();
-    setSmoothScroll(smooth);
-    const unreveal = mountReveal();
-    async function loadScene(host) {
-      if (!host || disposed || loaded.has(host)) return;
-      loaded.add(host);
-      try {
-        modulePromise ??= import("../motion/scene.js");
-        const { createArchitecture } = await modulePromise;
-        if (disposed || !host.isConnected) return;
-        const scene = createArchitecture(host, reduce);
-        scenes.push(scene);
-        if (host.dataset.scene === "hero") {
-          heroScene.current = scene;
-          controller.connect("hero", scene);
-          onReady(true);
-        } else if (host.dataset.scene === "journey")
-          controller.connect("journey", scene);
-        else
-          media.add("(prefers-reduced-motion: no-preference)", () => {
-            const tween = gsap.to(scene.progress, {
-              value: 1,
-              ease: "none",
-              scrollTrigger: {
-                trigger: ".waitlist",
-                start: "top bottom",
-                end: "bottom top",
-                scrub: 1,
-              },
-            });
-            return () => {
-              tween.scrollTrigger?.kill();
-              tween.kill();
-            };
-          });
-      } catch (error) {
-        if (!disposed) {
-          host.classList.add("fallback");
-          console.warn("3D unavailable; static artwork retained.", error);
+
+const clamp=n=>Math.max(0,Math.min(n,1));
+export function useExperienceMotion(rootRef,onReady,onHouseStage){
+  const select=useRef(null);
+  useLayoutEffect(()=>{
+    const root=rootRef.current, hero=root.querySelector("#top"),
+      host=hero.querySelector(".architecture"), image=host.querySelector("img"),
+      journey=root.querySelector(".journey"), model=journey.querySelector(".journey-art");
+    const still=matchMedia("(prefers-reduced-motion: reduce)");
+    const wide=matchMedia("(min-width: 901px) and (min-height: 670px)");
+    const limited=navigator.connection?.saveData || navigator.deviceMemory<=4 ||
+      navigator.hardwareConcurrency<=4;
+    let frame=0, scene, house, stopped=false, generation=0, last=-1, start=0;
+    const state={x:0,y:0,view:0,progress:0,intro:0}, target={x:0,y:0,view:0};
+    const schedule=()=>{if(!frame&&!stopped) frame=requestAnimationFrame(paint)};
+    function paint(now){
+      frame=0;
+      const r=hero.getBoundingClientRect(), j=journey.getBoundingClientRect();
+      const p=scene?clamp(-r.top/Math.max(1,r.height-innerHeight)):0;
+      let moving=false;
+      for(const key of ["x","y","view"]){
+        const delta=target[key]-state[key];
+        if(Math.abs(delta)>.001&&!still.matches){
+          state[key]+=delta*.115; moving=true;
+        }else state[key]=target[key];
+      }
+      if(r.bottom>0&&r.top<innerHeight){
+        state.progress=p;
+        state.intro=clamp((start+1400-now)/1400)**3;
+        if(scene){
+          scene.draw(state);
+          host.style.opacity=String(1-clamp((p-.82)/.18));
+          hero.style.setProperty("--copy",String(1-clamp(p*3.4)));
+          if(moving||state.intro) schedule();
+        }else{
+          image.style.transform="scale("+(1+state.view*.095)+")";
+          image.style.transformOrigin=state.view===1?"27% 76%":"50% 76%";
+          if(moving) schedule();
         }
       }
+      if(j.top<innerHeight && j.bottom>0){
+        const u=clamp((innerHeight*.82-j.top)/(j.height*.76));
+        const stage=Math.min(2,Math.floor(u*3));
+        if(stage!==last){
+          last=stage;
+          onHouseStage({stage,phase:["Foundation","Structure","Completion"][stage]});
+        }
+        if(house) house.progress.value=u;
+      }
     }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries)
-          if (entry.isIntersecting) void loadScene(entry.target);
-      },
-      { rootMargin: "300px" },
-    );
-    root.querySelectorAll(".scene").forEach((host) => observer.observe(host));
-    void loadScene(root.querySelector(".hero-art"));
-    media.add(
-      "(min-width: 801px) and (prefers-reduced-motion: no-preference)",
-      () => {
-        root.querySelectorAll(".feature").forEach((el) =>
-          gsap.fromTo(
-            el.querySelector(".demo"),
-            { y: 55 },
-            {
-              y: -35,
-              ease: "none",
-              scrollTrigger: {
-                trigger: el,
-                start: "top bottom",
-                end: "bottom top",
-                scrub: 1,
-              },
-            },
-          ),
-        );
-        root.querySelectorAll(".team-card").forEach((el) =>
-          gsap.fromTo(
-            el.querySelector(".team-photo"),
-            { y: 25 },
-            {
-              y: -20,
-              ease: "none",
-              scrollTrigger: {
-                trigger: el,
-                start: "top bottom",
-                end: "bottom top",
-                scrub: 1,
-              },
-            },
-          ),
-        );
-      },
-    );
-    root.querySelectorAll(".team-card,.demo").forEach((el) => {
-      const move = (event) => {
-        if (reduce.matches || event.pointerType !== "mouse") return;
-        const r = el.getBoundingClientRect();
-        gsap.to(el, {
-          rotateY: ((event.clientX - r.left) / r.width - 0.5) * 5,
-          rotateX: -((event.clientY - r.top) / r.height - 0.5) * 4,
-          transformPerspective: 1200,
-          duration: 0.45,
-          overwrite: "auto",
-        });
-      };
-      const reset = () =>
-        gsap.to(el, {
-          rotateX: 0,
-          rotateY: 0,
-          duration: 0.6,
-          overwrite: "auto",
-        });
-      el.addEventListener("pointermove", move);
-      el.addEventListener("pointerleave", reset);
-      removers.push(() => {
-        el.removeEventListener("pointermove", move);
-        el.removeEventListener("pointerleave", reset);
-        gsap.killTweensOf(el);
-      });
-    });
-    return () => {
-      disposed = true;
-      observer.disconnect();
-      removers.forEach((remove) => remove());
-      if (heroScene.current?.view) gsap.killTweensOf(heroScene.current.view);
-      heroScene.current = null;
-      unreveal();
-      smooth.dispose();
-      setSmoothScroll(null);
-      controller.dispose();
-      story.current = null;
-      media.revert();
-      context.revert();
-      scenes.forEach((scene) => scene.dispose());
+    function pointer(e){
+      if(!scene||e.pointerType!=="mouse")return;
+      target.x=e.clientX/innerWidth-.5;target.y=.5-e.clientY/innerHeight;schedule();
+    }
+    function reset(){target.x=target.y=0;schedule()}
+    select.current=i=>{target.view=i;schedule()};
+    function clear(){
+      scene?.dispose();house?.dispose();scene=house=null;
+      host.style.opacity="";hero.style.removeProperty("--copy");
+      hero.classList.remove("cinematic");model.classList.remove("loaded");
+    }
+    function configure(){
+      const ticket=++generation;
+      clear(); schedule(); onReady(true);
+      if(limited||still.matches||!wide.matches||!window.WebGL2RenderingContext)return;
+      Promise.all([image.decode(),import("../motion/gateway.js")]).then(([,lib])=>{
+        if(stopped||ticket!==generation)return;
+        scene=lib.gateway(host,image);
+        host.querySelector("canvas").addEventListener("webglcontextlost",()=>{
+          if(ticket!==generation||stopped)return;
+          clear();schedule();
+        },{once:true});
+        start=performance.now();
+        if (scrollY < 100) hero.classList.add("cinematic");
+        else { scene.dispose(); scene=null; }
+        schedule();
+      }).catch(()=>{if(ticket===generation){clear();schedule()}});
+      import("../motion/house.js").then(lib=>{
+        if(!stopped&&ticket===generation){
+          house=lib.createHouseScene(model,still);
+          schedule();
+        }
+      }).catch(()=>model.classList.remove("loaded"));
+    }
+    const reveal=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
+      if(isIntersecting){target.classList.add("entered");reveal.unobserve(target)}
+    }),{threshold:.07});
+    root.querySelectorAll(".stage,.demo,.team-card,.partner-logo,.path-result").forEach(el=>reveal.observe(el));
+    const listeners=[[window,"scroll",schedule],[window,"resize",schedule],
+      [still,"change",configure],[wide,"change",configure],[hero,"pointermove",pointer],
+      [hero,"pointerleave",reset]];
+    listeners.forEach(([el,event,fn])=>el.addEventListener(event,fn,{passive:true}));
+    configure();
+    return ()=>{
+      stopped=true;generation++;select.current=null;
+      listeners.forEach(([el,event,fn])=>el.removeEventListener(event,fn));
+      cancelAnimationFrame(frame);reveal.disconnect();clear();
     };
-  }, [rootRef, onReady, onHouseStage]);
-  const changeView = useCallback((index) => {
-    const scene = heroScene.current;
-    if (scene)
-      gsap.to(scene.view, {
-        value: index,
-        duration: matchMedia("(prefers-reduced-motion: reduce)").matches
-          ? 0
-          : 1,
-        ease: "power2.inOut",
-        overwrite: true,
-        onUpdate: scene.render,
-      });
-  }, []);
-  const navigate = useCallback((id) => {
-    const top = story.current?.sectionTop(id);
-    if (top == null) return false;
-    history.replaceState(null, "", "#" + id);
-    navigateChapter(top);
+  },[rootRef,onReady,onHouseStage]);
+  const changeView=useCallback(i=>select.current?.(i),[]);
+  const navigate=useCallback(id=>{
+    const node=document.getElementById(id);
+    if(!node)return false;
+    history.replaceState(null,"","#"+id);
+    if(!node.hasAttribute("tabindex"))node.tabIndex=-1;
+    node.focus({preventScroll:true});
+    navigateChapter(Math.max(0,node.getBoundingClientRect().top+scrollY-72));
     return true;
-  }, []);
-  return { changeView, navigate };
+  },[]);
+  return {changeView,navigate};
 }

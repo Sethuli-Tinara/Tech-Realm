@@ -40,16 +40,13 @@ export default function Features() {
       <div className="chapter-content">
         <p className="eyebrow">THE EXPERIENCE</p>
         <h2 className="reveal">
-          Discover. Learn.
-          <br />
-          Move forward.
+          Meet Sir Aldric.
         </h2>
         <article className="feature feature-aldric">
           <div className="feature-copy">
-            <span className="feature-index">A GUIDE TO GET YOU STARTED</span>
+            <span className="feature-index">YOUR AI CAREER GUIDE</span>
             <h3>
-              Big questions.
-              <br />A place to begin.
+              What would you like to try?
             </h3>
             <p>
               Have a career in mind? Explore it with Sir Aldric. Still deciding?
@@ -82,7 +79,7 @@ export default function Features() {
                 I’m still exploring
               </button>
             </div>
-            <div id="conversation" aria-live="polite">
+            <div id="conversation" key={mode} aria-live="polite">
               <p className="bubble user-message">{conversations[mode][0]}</p>
               <p className="bubble assistant-message">
                 {conversations[mode][1]}
@@ -126,8 +123,8 @@ export default function Features() {
                 Quality
               </button>
             </div>
-            <div id="career-details" aria-live="polite">
-              <span className="mini-label">A PATH TO EXPLORE</span>
+            <div id="career-details" key={career} aria-live="polite">
+              <span className="mini-label">SAMPLE ROADMAP</span>
               <h4>{selected.title}</h4>
               <p>{selected.why}</p>
               <dl>
@@ -175,10 +172,11 @@ export default function Features() {
               <strong>The logic lab</strong>
               <span>ILLUSTRATIVE PREVIEW</span>
             </div>
-            <h4>Put the steps in order.</h4>
+            <h4>Trace the algorithm.</h4>
             <p className="pdl-question">
               How would you find the largest number in a list?
             </p>
+            <pre className="sample-code"><code>{"scores = [3, 8, 2, 5]\nbest = scores[0]\nfor score in scores[1:]:\n    if score > best:\n        best = score"}</code></pre>
             <ol className="logic-steps">
               <li className={logic.active === 0 ? "testing" : ""}>
                 <span>1</span>Keep the first number as your largest.

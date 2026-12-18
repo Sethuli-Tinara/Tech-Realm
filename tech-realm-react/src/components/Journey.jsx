@@ -12,17 +12,13 @@ export default function Journey({ phase = "Foundation", stage = 0 }) {
           className="journey-art scene"
           data-scene="journey"
           role="img"
-          aria-label="A house assembles from foundation, structure and walls to its finished roof and windows as you scroll"
+          aria-label="Architecture representing the stages of learning"
         >
-          <div className="architecture-fallback" aria-hidden="true">
-            <div></div>
-            <div></div>
-            <div></div>
-          </div>
+          <img src="/assets/brand/pathways.svg" alt="" loading="lazy" />
         </div>
         <div className="house-build-label">
           <span>BUILDING YOUR NEXT CHAPTER</span>
-          <strong id="house-phase" aria-live="polite">
+          <strong id="house-phase" >
             {phase}
           </strong>
         </div>
@@ -67,9 +63,7 @@ export default function Journey({ phase = "Foundation", stage = 0 }) {
             </div>
           </article>
         </div>
-        <div className="journey-progress" aria-hidden="true">
-          <span></span>
-        </div>
+        <a className="journey-link" href="#challenge">Explore the possibilities</a>
       </div>
     </section>
   );

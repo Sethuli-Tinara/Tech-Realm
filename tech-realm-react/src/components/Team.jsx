@@ -19,21 +19,17 @@ export default function Team() {
             Realm as our Software Development Group Project.
           </p>
         </div>
-        <p className="team-proposal">
-          Five people, one shared project. Team photographs are coming soon.
-        </p>
+        
         <div className="team-gallery">
           <article className="team-card" tabIndex="0">
             <div
-              className="team-photo placeholder-photo"
-              role="img"
-              aria-label="Photo placeholder for Sethuli Tinara"
+              className="team-photo" aria-hidden="true"
             >
               <span className="portrait-corner" aria-hidden="true"></span>
               <span className="portrait-initials" aria-hidden="true">
                 ST
               </span>
-              <span className="photo-label">PHOTO TO COME</span>
+              
             </div>
             <div className="team-caption">
               <h3>Sethuli Tinara</h3>
@@ -59,15 +55,12 @@ export default function Team() {
           </article>
           <article className="team-card" tabIndex="0">
             <div
-              className="team-photo placeholder-photo"
-              role="img"
-              aria-label="Photo placeholder for Vinuda Sasmitha"
+              className="team-photo" aria-hidden="true"
             >
               <span className="portrait-corner" aria-hidden="true"></span>
               <span className="portrait-initials" aria-hidden="true">
-                V
-              </span>
-              <span className="photo-label">PHOTO TO COME</span>
+                VS</span>
+              
             </div>
             <div className="team-caption">
               <h3>Vinuda Sasmitha</h3>
@@ -93,15 +86,12 @@ export default function Team() {
           </article>
           <article className="team-card" tabIndex="0">
             <div
-              className="team-photo placeholder-photo"
-              role="img"
-              aria-label="Photo placeholder for Hirun Uyanage"
+              className="team-photo" aria-hidden="true"
             >
               <span className="portrait-corner" aria-hidden="true"></span>
               <span className="portrait-initials" aria-hidden="true">
-                H
-              </span>
-              <span className="photo-label">PHOTO TO COME</span>
+                HU</span>
+              
             </div>
             <div className="team-caption">
               <h3>Hirun Uyanage</h3>
@@ -127,15 +117,12 @@ export default function Team() {
           </article>
           <article className="team-card" tabIndex="0">
             <div
-              className="team-photo placeholder-photo"
-              role="img"
-              aria-label="Photo placeholder for Sanuka Ramasinghe"
+              className="team-photo" aria-hidden="true"
             >
               <span className="portrait-corner" aria-hidden="true"></span>
               <span className="portrait-initials" aria-hidden="true">
-                S
-              </span>
-              <span className="photo-label">PHOTO TO COME</span>
+                SR</span>
+              
             </div>
             <div className="team-caption">
               <h3>Sanuka Ramasinghe</h3>
@@ -161,15 +148,12 @@ export default function Team() {
           </article>
           <article className="team-card" tabIndex="0">
             <div
-              className="team-photo placeholder-photo"
-              role="img"
-              aria-label="Photo placeholder for Sanuth Opatha"
+              className="team-photo" aria-hidden="true"
             >
               <span className="portrait-corner" aria-hidden="true"></span>
               <span className="portrait-initials" aria-hidden="true">
-                S
-              </span>
-              <span className="photo-label">PHOTO TO COME</span>
+                SO</span>
+              
             </div>
             <div className="team-caption">
               <h3>Sanuth Opatha</h3>

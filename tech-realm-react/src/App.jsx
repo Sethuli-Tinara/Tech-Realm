@@ -3,7 +3,7 @@ import Header from "./components/Header.jsx";
 import ThemeToggle from "./components/ThemeToggle.jsx";
 import Hero from "./components/Hero.jsx";
 import Journey from "./components/Journey.jsx";
-import Challenge from "./components/Challenge.jsx";
+import { PathExplorer } from "./components/Hero.jsx";
 import LearningExperience from "./components/LearningExperience.jsx";
 import Features from "./components/Features.jsx";
 import Partners from "./components/Partners.jsx";
@@ -61,9 +61,9 @@ export default function App() {
           }}
         />
         <Journey {...house} />
-        <Challenge />
-        <LearningExperience />
+        <PathExplorer />
         <Features />
+        <LearningExperience />
         <Partners />
         <Team />
         <Contact />

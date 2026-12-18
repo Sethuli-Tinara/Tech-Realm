@@ -35,7 +35,7 @@ h2+p,h3+p,h4+p{margin-top:1.3rem}
 .menu{display:none}
 .nav-cta{min-height:44px;font-size:.88rem;padding:0 19px}
 .scroll-progress{position:absolute;bottom:0;left:0;width:100%;height:2px;background:#7553c9;transform:scaleX(var(--progress,0));transform-origin:left}
-.appearance-control{position:fixed;z-index:9;bottom:18px;left:20px}
+.appearance-control{position:absolute;z-index:9;bottom:18px;left:20px}
 .theme-toggle{background:#252331;color:#fff;padding:0 16px;border-radius:30px;font-size:.875rem;min-height:44px;border:1px solid #ffffff40}
 .theme-toggle[aria-pressed=true] span:last-child,.theme-toggle[aria-pressed=false] span:first-child{display:none}
 .theme-toggle:before{content:"◐";margin-right:7px}
@@ -189,7 +189,7 @@ dialog p{margin:18px 0}
   .experience-art{width:30%}
 }
 @media(max-width:900px),(max-height:669px){
-  .viewport{height:max(100svh,760px);min-height:0;background:#e4dffc}
+  .viewport{height:max(100svh,640px);min-height:0;background:#e4dffc}
   .architecture{top:auto;height:61%;mask-image:linear-gradient(transparent,black 22%)}
   .architecture picture{width:100%;height:100%}
   .architecture img{object-fit:fill;object-position:50% 84%}
@@ -244,7 +244,7 @@ dialog p{margin:18px 0}
   .nav .brand-logo>span:last-child{font-size:.92rem}
   .nav-cta{font-size:.75rem;padding:0 8px}
   .views button,.actions a{padding-inline:9px;font-size:.81rem}
-  .viewport{height:max(100svh,820px)}
+
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
@@ -252,10 +252,10 @@ dialog p{margin:18px 0}
 
 /* Keep the portal aligned with the framing of the rendered set. */
 .cinematic .architecture canvas{width:100%}
-#top:not(.cinematic) .architecture img{transition:transform .8s ease}
+#top:not(.cinematic) .architecture img{transition:transform .8s ease,transform-origin .8s ease}
 @media(max-width:900px),(max-height:669px){
   .architecture picture{width:max(100%,86svh)}
-  .viewport{min-height:760px}
+
 }
 @media(max-width:600px){
   .architecture picture{width:max(100%,71svh)}
@@ -264,6 +264,17 @@ dialog p{margin:18px 0}
   .theme-toggle:before{margin:0}
   .views{left:auto;right:10px;transform:none}
   .views button{min-height:40px;padding-inline:10px}
+}
+@media(max-width:900px) and (orientation:portrait){
+  .headline{top:clamp(90px,14svh,180px)}
+  h1{font-size:clamp(1.65rem,8vw,3.5rem)}
+  .architecture{height:94%;mask-image:linear-gradient(transparent 22%,black 55%)}
+  .architecture picture{width:128%}
+}
+@media(max-width:600px) and (orientation:portrait){
+  h1{font-size:clamp(1.55rem,7.85vw,2.7rem)}
+  .architecture{height:83%;mask-image:linear-gradient(transparent 26%,black 57%)}
+  .architecture picture{width:146%}
 }
 @media(max-width:370px){.views button{padding-inline:6px}}
 @media(min-aspect-ratio:2/1) and (min-height:670px){

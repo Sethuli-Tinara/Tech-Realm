@@ -17,15 +17,22 @@ export function gateway(host, image) {
     positions.push(...a,...b,...c,...a,...c,...d);
   }
   panel(-.3,-.5,1.3,1.5,26);
-  panel(-.12,-.24,.196,.66,3.8,9);
-  panel(.802,-.24,1.12,.67,9,3.8);
-  panel(-.1,.66,.407,.862,5,10);
-  panel(.593,.67,1.1,.862,10,5);
-  panel(-.1,.85,1.1,1.25,10,1.85,true);
-  // Leave a real opening in the portal so the camera can cross the threshold.
-  panel(.405,.606,.595,.672,10);
+  // Share the full height of each wing edge with the central facade.
+  // This keeps the bridges continuous as the camera moves off-axis.
+  panel(-.3,-.5,.405,.854,5.5,10);
+  panel(.595,-.5,1.3,.854,10,5.5);
+  panel(.405,-.5,.595,.672,10);
   panel(.405,.672,.448,.854,10);
   panel(.553,.672,.595,.854,10);
+  // The stair surface meets the wings at their exact depth along the sill.
+  const sill=[[-.3,5.5],[.405,10],[.595,10],[1.3,5.5]];
+  for(let i=1;i<sill.length;i++){
+    const [l,a]=sill[i-1], [r,b]=sill[i];
+    const edge=(u,d)=>[(u-.5)*d,(.76-.854)*d,-d];
+    const base=u=>[(u-.5)*10,(.76-1.26)*2,-2];
+    positions.push(...edge(l,a),...edge(r,b),...base(r),
+      ...edge(l,a),...base(r),...base(l));
+  }
   const geometry=new BufferGeometry();
   geometry.setAttribute("position",new Float32BufferAttribute(positions,3));
   const material=new ShaderMaterial({
@@ -41,8 +48,8 @@ export function gateway(host, image) {
       uniform sampler2D plate;
       void main(){
         vec2 uv=locationOnSet.xy/(-locationOnSet.z)+vec2(.5,.24);
-        if(locationOnSet.z < -24. && abs(uv.x-.5)<.10 && abs(uv.y-.24)<.16){
-          uv=vec2(.5,.24)+(uv-vec2(.5,.24))*.48;
+        if(locationOnSet.z < -24.){
+          uv=vec2(.5,.24)+(uv-vec2(.5,.24))*.18;
         }
         gl_FragColor=texture2D(plate,uv);
       }`

@@ -1,3 +1,4 @@
+import ThemeToggle from "./ThemeToggle.jsx";
 import { useState } from "react";
 import { modules, interests } from "../data/content.js";
 
@@ -19,6 +20,7 @@ export default function Hero({ view, onViewChange, sceneReady }) {
             <a className="button secondary" href="#how-it-works">See How It Works</a>
           </div>
         </div>
+        <ThemeToggle />
         <div className="views" role="group" aria-label="Architectural scene viewpoint">
           {["Overview","Pathways","Destination"].map((name,i) =>
             <button key={name} disabled={!sceneReady} aria-pressed={view===i}

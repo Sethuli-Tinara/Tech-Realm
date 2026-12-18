@@ -25,7 +25,14 @@ for(const [width,height] of [[1440,900],[768,1024],[390,844]]){
  for(const frac of width===1440?[0,.46,.59,.92]:[0,.54]){
  const y=Math.round(distance*frac);
  await page.evaluate(y=>window.scrollTo(0,y),y);
- await page.waitForTimeout(1150);
+ await page.waitForTimeout(1200);
+ let last=await page.screenshot();
+ for(let attempt=0;attempt<12;attempt++){
+ await page.waitForTimeout(220);
+ const shot=await page.screenshot();
+ if(shot.equals(last))break;
+ last=shot;
+ }
  if(url.startsWith('file:')){
  const b=(await page.screenshot({type:'jpeg',quality:77})).toString('base64');
  for(let i=0;i<b.length;i+=3500)console.log((url.startsWith('file:')?'SHOT':'WEB')+width+'x'+Math.round(frac*100)+':'+b.slice(i,i+3500))

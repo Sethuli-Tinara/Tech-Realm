@@ -18,8 +18,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh api repos/Sethuli-Tinara/Tech-Realm/actions/artifacts/17204375205/zip > bundle.zip
-          echo 'f1f06455ba2b6c203d73d71eb998e556a6eec3a9b2851f262afbe4be657dd8ad  bundle.zip' | sha256sum -c -
+          gh api repos/Sethuli-Tinara/Tech-Realm/actions/artifacts/17236962218/zip > bundle.zip
+          echo '5b122396c3334b35b8012ee685cf1655433ff9b9a719595fcd0012fe5189468c  bundle.zip' | sha256sum -c -
           unzip -p bundle.zip Tech-Realm.html > index.html
           test -s index.html
           python3 - <<'PY'
@@ -32,5 +32,5 @@ jobs:
           api=repos/Sethuli-Tinara/Tech-Realm/git
           blob=$(gh api "$api/blobs" --input blob.json --jq .sha)
           tree=$(jq -n --arg sha "$blob" '{tree:[{path:"index.html",mode:"100644",type:"blob",sha:$sha}]}' | gh api "$api/trees" --input - --jq .sha)
-          commit=$(jq -n --arg tree "$tree" '{tree:$tree,message:"Standalone preview of Tech Realm homepage e46dcfe",parents:[]}' | gh api "$api/commits" --input - --jq .sha)
-          gh api "$api/refs" -f ref=refs/heads/preview/gateway-standalone -f sha="$commit" --jq .object.sha
+          commit=$(jq -n --arg tree "$tree" '{tree:$tree,message:"Standalone preview of Tech Realm passage acdc4db",parents:[]}' | gh api "$api/commits" --input - --jq .sha)
+          gh api "$api/refs" -f ref=refs/heads/preview/gateway-17236962218 -f sha="$commit" --jq .object.sha

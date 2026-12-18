@@ -40,12 +40,12 @@ h2+p,h3+p,h4+p{margin-top:1.3rem}
 .theme-toggle[aria-pressed=true] span:last-child,.theme-toggle[aria-pressed=false] span:first-child{display:none}
 .theme-toggle:before{content:"◐";margin-right:7px}
 #top{--copy:1;background:var(--paper)}
-#top.cinematic{height:345svh}
+#top.cinematic,#top.preparing{height:345svh}
 #top.cinematic .architecture{inset:0;height:100%;mask-image:none}
 #top.cinematic .viewport{min-height:0;height:100svh}
 #top.cinematic .architecture canvas{width:100%;height:100%}
 @media(max-width:900px){
-  #top.cinematic{height:298svh}
+  #top.cinematic,#top.preparing{height:298svh}
 }
 @media(max-height:570px){
   #top.cinematic .viewport{min-height:570px}

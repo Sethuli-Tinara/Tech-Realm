@@ -65,12 +65,15 @@ export function useExperienceMotion(rootRef,onReady,onHouseStage){
     function clear(){
       scene?.dispose();house?.dispose();scene=house=null;
       host.style.opacity="";hero.querySelector(".headline").style.pointerEvents="";hero.style.removeProperty("--copy");
-      hero.classList.remove("cinematic");model.classList.remove("loaded");
+      hero.classList.remove("cinematic","preparing");model.classList.remove("loaded");
     }
     function configure(){
       const ticket=++generation;
       clear(); readyAtTop=false; schedule(); onReady(true);
       if(still.matches||navigator.connection?.saveData)return;
+      // Reserve travel before decoding so the first wheel event stays on the stage.
+      const reserve=scrollY<innerHeight*.5;
+      if(reserve)hero.classList.add("preparing");
       Promise.all([image.decode(),import("../motion/gateway.js")]).then(([,lib])=>{
         if(stopped||ticket!==generation)return;
         scene=lib.gateway(host,image,limited||!wide.matches);
@@ -79,7 +82,10 @@ export function useExperienceMotion(rootRef,onReady,onHouseStage){
           clear();schedule();
         },{once:true});
         start=performance.now();
-        if(scrollY < innerHeight*.5) hero.classList.add("cinematic");
+        if(reserve||scrollY<innerHeight*.5){
+          hero.classList.remove("preparing");
+          hero.classList.add("cinematic");
+        }
         else { scene.dispose(); scene=null; readyAtTop=true; }
         schedule();
       }).catch(()=>{if(ticket===generation){clear();schedule()}});

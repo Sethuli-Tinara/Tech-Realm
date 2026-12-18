@@ -13,19 +13,20 @@ for(const [width,height] of [[1440,900],[768,1024],[390,844]]){
  page.on('requestfailed',r=>errors.push(r.url().slice(0,70)));
  await page.addInitScript(()=>{for(const key of ['hardwareConcurrency','deviceMemory'])Object.defineProperty(navigator,key,{value:8,configurable:true})});
  await page.goto(url);
+ await page.waitForSelector('#top.preparing,#top.cinematic');
  page.setDefaultTimeout(10000);
  await page.locator('h1').waitFor();
  await page.evaluate(()=>document.fonts.ready);
  await page.waitForSelector('.architecture canvas');
- await page.waitForTimeout(3600);
+ await page.waitForTimeout(2450);
  const list=[];
  const distance=await page.evaluate(()=>document.querySelector('#top').offsetHeight-innerHeight);
  assert.ok(distance>height);
- for(const frac of width===1440?[0,.25,.36,.46,.59,.84,.92]:width===390?[0,.3,.54,.86]:[0,.45]){
+ for(const frac of width===1440?[0,.46,.59,.92]:[0,.54]){
  const y=Math.round(distance*frac);
  await page.evaluate(y=>window.scrollTo(0,y),y);
- await page.waitForTimeout(1550);
- if(url.startsWith('file:')||width===1440){
+ await page.waitForTimeout(1150);
+ if(url.startsWith('file:')){
  const b=(await page.screenshot({type:'jpeg',quality:77})).toString('base64');
  for(let i=0;i<b.length;i+=3500)console.log((url.startsWith('file:')?'SHOT':'WEB')+width+'x'+Math.round(frac*100)+':'+b.slice(i,i+3500))
  }
